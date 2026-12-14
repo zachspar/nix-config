@@ -5,6 +5,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common.nix
+    ../boot/secure-boot.nix
     # ../programs/displaylink/displaylink.nix
   ];
 

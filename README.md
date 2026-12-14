@@ -48,7 +48,7 @@ Darwin hosts are auto-discovered from `hosts/darwin/*/default.nix`.
         ├── sops.nix            # sops-nix + hashedPasswordFile (enrolled hosts)
         ├── common.nix          # Desktop baseline (imports base.nix)
         ├── server-common.nix   # Server baseline (imports base.nix)
-        ├── boot/               # Bootloader modules (bios-uefi.nix)
+        ├── boot/               # Bootloader modules (bios-uefi.nix, secure-boot.nix)
         ├── disko/              # Declarative disk layouts
         ├── bootstrap/          # Generic nixos-anywhere install target
         ├── maple/
@@ -151,6 +151,27 @@ hosts/linux/<hostname>/
 ```
 
 `configuration.nix` should import `../common.nix` (desktop) or `../server-common.nix` (headless) plus `./hardware-configuration.nix`. Setting `headless = true` in `meta.nix` selects the server Home Manager profile (`home/server.nix`, no Plasma/GUI apps). `sops = false` (the add-host default) skips the login password until the host SSH key is enrolled; `sops = true` applies `hashedPasswordFile` from `secrets/common.yaml`.
+
+## Secure Boot
+
+`hosts/linux/boot/secure-boot.nix` turns on UEFI Secure Boot with [Lanzaboote](https://github.com/nix-community/lanzaboote) and replaces systemd-boot from `base.nix`. Import it from a host `configuration.nix` (tumble does). Do not combine it with `boot/bios-uefi.nix`.
+
+Signing keys are created on the machine and stored in `/var/lib/sbctl`. They are not in this repo. Create them before the first switch, or activation fails while signing the ESP:
+
+```bash
+nix shell nixpkgs#sbctl
+sudo sbctl create-keys
+sudo nixos-rebuild switch --flake /etc/nixos#<hostname>
+sudo sbctl verify
+```
+
+Put the firmware in Secure Boot Setup Mode. Leave the forbidden-signature database (dbx) in place. Boot NixOS again, enroll the keys (Microsoft keys included so vendor firmware updates still verify), and reboot:
+
+```bash
+sudo sbctl enroll-keys --microsoft
+```
+
+`bootctl status` should then report Secure Boot enabled. nixos-anywhere installs still need Secure Boot disabled in firmware; import this module only after that host boots on its own.
 
 ## Headless Servers (nixos-anywhere)
 

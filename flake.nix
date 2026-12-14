@@ -41,6 +41,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # UEFI Secure Boot. Opt in per host with hosts/linux/boot/secure-boot.nix.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, nix-pkgs, nix-darwin, disko, ... }@inputs:
