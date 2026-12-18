@@ -24,6 +24,11 @@
   # Enable Steam
   programs.steam.enable = true;
 
+  # BlueZ plus the Blueman tray and manager.
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+  services.blueman.enable = true;
+
   environment.systemPackages = with pkgs; [
     virt-manager
     discord
