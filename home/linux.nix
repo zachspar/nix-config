@@ -10,6 +10,9 @@
 
   # Linux-specific packages
   home.packages = with pkgs; [
+    # FHS wrapper so upstream AppImages (Grok Bot) can start on NixOS.
+    appimage-run
+
     # Unfree Linux apps
     code-cursor
     zoom-us
