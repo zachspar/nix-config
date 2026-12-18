@@ -24,6 +24,13 @@
   # Enable Steam
   programs.steam.enable = true;
 
+  # RTX 2070 SUPER. Nouveau's GSP firmware faulted under KWin and wedged the
+  # DRM console with it. Driver 560+ requires an explicit kernel-module
+  # choice; open modules are the supported path on Turing. Userspace is
+  # still the proprietary NVIDIA driver. Modesetting defaults on for 535+.
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.open = true;
+
   # BlueZ plus the Blueman tray and manager.
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
