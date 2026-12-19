@@ -258,7 +258,7 @@ TMPDIR=/tmp nixos-rebuild switch --flake .#<hostname> --target-host zspar@<host>
 
 ## Notes
 
-- Nixpkgs tracks the branch set in `flake.nix` (currently nixos-26.05); Home Manager state version: 25.11
+- Nixpkgs tracks the branch set in `flake.nix` (currently nixos-26.11); Home Manager state version: 25.11
 - Git tree must be clean or committed for rebuilds to pick up new files reliably
 - DisplayLink prefetch script handles EULA acceptance for CI builds
 - Optional `hosts/linux/<name>/meta.nix`: `{ system = "x86_64-linux"; }` overrides the default system for that host; `headless = true` selects the server Home Manager profile; `sops = true` applies the encrypted login password (default is on if the flag is omitted)
