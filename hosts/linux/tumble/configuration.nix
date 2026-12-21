@@ -42,6 +42,7 @@
     virt-manager
     discord
     heroic
+    lutris
   ];
 
   virtualisation.libvirtd = {
