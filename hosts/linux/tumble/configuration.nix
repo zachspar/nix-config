@@ -31,6 +31,8 @@
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.open = true;
 
+  hardware.steam-hardware.enable = true;
+
   # BlueZ plus the Blueman tray and manager.
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
